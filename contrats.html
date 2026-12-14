@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contrats - Location ISI3</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <svg class="sprite" aria-hidden="true">
+        <symbol id="i-voiture" viewBox="0 0 24 24"><path d="M5 17H3v-5l2-5h11l3 5h2v5h-2"/><path d="M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5.5 12h13"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+        <symbol id="i-fermer" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+        <symbol id="i-cle" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></symbol>
+        <symbol id="i-retour" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4"/></symbol>
+    </svg>
+    <nav class="barre">
+        <a class="logo" href="gestion.html"><span class="logo-panneau"><svg class="icone"><use href="#i-voiture"/></svg></span>Location ISI3</a>
+        <input type="checkbox" id="burger" class="burger-case">
+        <label for="burger" class="burger" aria-label="Menu"><svg class="icone ouvrir"><use href="#i-menu"/></svg><svg class="icone fermer"><use href="#i-fermer"/></svg></label>
+        <ul class="liens">
+            <li><a href="vehicules.html">Véhicules</a></li>
+            <li><a href="clients.html">Clients</a></li>
+            <li><a href="contrats.html" aria-current="page">Contrats</a></li>
+            <li><a href="gestion.html">Accueil</a></li>
+        </ul>
+    </nav>
+    <header class="entete-gestion">
+        <h1>Contrats</h1>
+        <p>Enregistrez les locations et gérez les retours de véhicules.</p>
+    </header>
+    <main class="gestion">
+        <section>
+            <h2>Gestion des contrats</h2>
+            <div class="grille-formulaires">
+                <form class="carte" id="form-location">
+                    <h3><svg class="icone"><use href="#i-cle"/></svg>Nouvelle location</h3>
+                    <div class="champs">
+                        <label class="champ large">Client<select id="location-client"></select></label>
+                        <label class="champ large">Véhicule disponible<select id="location-vehicule"></select></label>
+                        <label class="champ large">Nombre de jours<input id="location-jours" type="number" min="1" max="60" value="1" required></label>
+                    </div>
+                    <p class="estimation" id="estimation"></p>
+                    <button class="bouton">Louer</button><p class="message" id="message-location"></p>
+                </form>
+                <form class="carte" id="form-retour">
+                    <h3><svg class="icone"><use href="#i-retour"/></svg>Retour d'un véhicule</h3>
+                    <div class="champs">
+                        <label class="champ large">Contrat en cours<select id="retour-contrat"></select></label>
+                        <label class="champ large">Nombre de jours réels<input id="retour-jours" type="number" min="1" max="365" value="1" required></label>
+                    </div>
+                    <button class="bouton">Enregistrer le retour</button><p class="message" id="message-retour"></p>
+                </form>
+            </div>
+            <table class="tableau">
+                <thead><tr><th>N°</th><th>Client</th><th>Véhicule</th><th>Jours</th><th class="prix">Total</th><th>État</th><th></th></tr></thead>
+                <tbody id="corps-contrats"></tbody>
+            </table>
+            <article class="facture" id="facture" hidden></article>
+        </section>
+    </main>
+    <footer>Les données sont enregistrées dans ce navigateur et partagées entre les rubriques.</footer>
+    <script src="vehicule.js"></script><script src="client.js"></script><script src="contrat.js"></script><script src="agence.js"></script><script src="main.js"></script>
+</body>
+</html>

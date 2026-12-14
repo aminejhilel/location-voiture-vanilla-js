@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Véhicules - Location ISI3</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <svg class="sprite" aria-hidden="true">
+        <symbol id="i-voiture" viewBox="0 0 24 24"><path d="M5 17H3v-5l2-5h11l3 5h2v5h-2"/><path d="M9 17h6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5.5 12h13"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+        <symbol id="i-fermer" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-tri" viewBox="0 0 24 24"><path d="M7 4v16M4 17l3 3 3-3"/><path d="M14 6h6M14 12h4M14 18h2"/></symbol>
+        <symbol id="i-prix" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
+    </svg>
+    <nav class="barre">
+        <a class="logo" href="gestion.html"><span class="logo-panneau"><svg class="icone"><use href="#i-voiture"/></svg></span>Location ISI3</a>
+        <input type="checkbox" id="burger" class="burger-case">
+        <label for="burger" class="burger" aria-label="Menu"><svg class="icone ouvrir"><use href="#i-menu"/></svg><svg class="icone fermer"><use href="#i-fermer"/></svg></label>
+        <ul class="liens">
+            <li><a href="vehicules.html" aria-current="page">Véhicules</a></li>
+            <li><a href="clients.html">Clients</a></li>
+            <li><a href="contrats.html">Contrats</a></li>
+            <li><a href="gestion.html">Accueil</a></li>
+        </ul>
+    </nav>
+    <header class="entete-gestion">
+        <h1>Véhicules</h1>
+        <p>Consultez et gérez le parc de véhicules de l'agence.</p>
+    </header>
+    <main class="gestion">
+        <section>
+            <div class="titre-section">
+                <h2>Parc de véhicules</h2>
+                <div class="outils">
+                    <select id="filtre-marque" aria-label="Marque"></select>
+                    <select id="filtre-etat" aria-label="État">
+                        <option value="tous">Tous</option>
+                        <option value="disponibles">Disponibles</option>
+                        <option value="loues">Loués</option>
+                    </select>
+                    <button type="button" class="bouton-secondaire" id="bouton-tri"><svg class="icone"><use href="#i-tri"/></svg>Trier par prix</button>
+                </div>
+            </div>
+            <table class="tableau">
+                <thead><tr><th>Immatriculation</th><th>Modèle</th><th>Type</th><th class="prix">Prix par jour</th><th>État</th><th></th></tr></thead>
+                <tbody id="corps-vehicules"></tbody>
+            </table>
+            <div class="grille-formulaires">
+                <form class="carte" id="form-vehicule">
+                    <h3><svg class="icone"><use href="#i-plus"/></svg>Ajouter un véhicule</h3>
+                    <div class="champs">
+                        <label class="champ">Type<select id="vehicule-type"><option value="voiture">Voiture</option><option value="moto">Moto</option></select></label>
+                        <label class="champ">Immatriculation<input id="vehicule-immatriculation" placeholder="12345-A-6" required></label>
+                        <label class="champ">Marque<input id="vehicule-marque" required></label>
+                        <label class="champ">Modèle<input id="vehicule-modele" required></label>
+                        <label class="champ">Prix par jour (DH)<input id="vehicule-prix" type="number" min="50" max="5000" required></label>
+                        <label class="champ" id="champ-places">Nombre de places<input id="vehicule-places" type="number" min="2" max="9" value="5"></label>
+                        <label class="champ" id="champ-cylindree" hidden>Cylindrée (cm3)<input id="vehicule-cylindree" type="number" min="50" max="2000" value="125"></label>
+                    </div>
+                    <button class="bouton">Ajouter</button><p class="message" id="message-vehicule"></p>
+                </form>
+                <form class="carte" id="form-prix">
+                    <h3><svg class="icone"><use href="#i-prix"/></svg>Modifier le prix</h3>
+                    <div class="champs">
+                        <label class="champ large">Véhicule<select id="prix-vehicule"></select></label>
+                        <label class="champ large">Nouveau prix par jour (DH)<input id="prix-nouveau" type="number" min="50" max="5000" required></label>
+                    </div>
+                    <button class="bouton">Enregistrer</button><p class="message" id="message-prix"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer>Les données sont enregistrées dans ce navigateur et partagées entre les rubriques.</footer>
+    <script src="vehicule.js"></script><script src="client.js"></script><script src="contrat.js"></script><script src="agence.js"></script><script src="main.js"></script>
+</body>
+</html>
